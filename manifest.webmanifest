@@ -1,0 +1,17 @@
+{
+  "name": "Agenda Musical | Gestión de agrupación",
+  "short_name": "Agenda Musical",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#171717",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
