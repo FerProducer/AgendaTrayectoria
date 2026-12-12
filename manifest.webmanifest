@@ -2,16 +2,29 @@
   "name": "Agenda Musical | Gestión de agrupación",
   "short_name": "Agenda Musical",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#101113",
   "theme_color": "#171717",
   "lang": "es-MX",
   "icons": [
     {
-      "src": "https://github.com/FerProducer/AgendaTrayectoria/blob/main/assets/fondo%20gris.png?raw=true",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./assets/fondo%20gris.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/fondo%20gris.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/fondo%20gris.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
