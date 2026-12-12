@@ -1,5 +1,10 @@
-const CACHE = 'agenda-musical-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'agenda-musical-v3';
+const FILES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './assets/fondo%20gris.png'
+];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
