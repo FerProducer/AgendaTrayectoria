@@ -7,9 +7,10 @@
 <meta name="description" content="Agenda y gestión privada para agrupaciones musicales">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agenda Musical">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="./assets/fondo%20gris.png">
 <link rel="apple-touch-icon" href="./assets/fondo%20gris.png">
-<meta name="apple-mobile-web-app-title" content="Agenda Musical">
 <title>Agenda Musical | Gestión de agrupación</title>
 <style>
 :root{
@@ -347,7 +348,6 @@ textarea{min-height:80px;resize:vertical}
 
 /* Calendario */
 .calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.calendar-scroll{overflow-x:auto}
 .calendar{
   display:grid;
   grid-template-columns:repeat(7,minmax(0,1fr));
@@ -628,13 +628,22 @@ textarea{min-height:80px;resize:vertical}
   </div>
 </div>
 
+<div class="sheet-overlay" id="sheetOverlay">
+  <div class="sheet-bar">
+    <button type="button" class="btn" onclick="closeSheet()">← Regresar a cotizaciones</button>
+    <button type="button" class="btn primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+  <div class="sheet-stage">
+    <div class="paper-sheet" id="sheetContent"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-/* Fecha local real (evita salto de día en horario vespertino/nocturno de México) */
 function localDateStr(d = new Date()){
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -646,7 +655,7 @@ const money = n => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN
 const uid = () => Math.random().toString(36).slice(2,10);
 
 const defaultData = {
-  group:{name:'Mi agrupación',city:'Delicias, Chihuahua',currency:'MXN',travelBuffer:60},
+  group:{name:'Trayectoria Sierreña',city:'Delicias, Chihuahua',currency:'MXN',travelBuffer:60},
   members:[],clients:[],events:[],quotes:[],songs:[],equipment:[],expenses:[],notices:[]
 };
 
@@ -693,12 +702,34 @@ function statusColor(s){
     'Cancelado':'red',
     'Apartado':'amber',
     'Cotización enviada':'purple',
-    'Solicitud':'blue'
+    'Solicitud':'blue',
+    'Aceptada':'green',
+    'Enviada':'purple',
+    'Activo':'green',
+    'Inactivo':'red',
+    'Disponible':'green',
+    'En reparación':'amber',
+    'Prestado':'blue',
+    'Baja':'red'
   }[s] || 'blue';
 }
 
 function statusTag(s){
   return `<span class="tag ${statusColor(s)}">${esc(s || 'Pendiente')}</span>`;
+}
+
+function statusLegend(){
+  const items = [
+    ['Realizado', 'var(--st-green)'],
+    ['Confirmado', 'var(--st-yellow)'],
+    ['Apartado', 'var(--st-amber)'],
+    ['Cotización enviada', 'var(--st-purple)'],
+    ['Solicitud', 'var(--st-blue)'],
+    ['Cancelado', 'var(--st-red)']
+  ];
+  return `<div class="legend">${items.map(([label, col]) =>
+    `<span class="legend-item"><span class="legend-dot" style="background:${col}"></span>${label}</span>`
+  ).join('')}</div>`;
 }
 
 function toggleSidebar(force){
@@ -723,6 +754,7 @@ $('#modal').onclick = e => { if(e.target === $('#modal')) closeModal(); };
 document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){
     closeModal();
+    closeSheet();
     toggleSidebar(false);
   }
 });
@@ -735,6 +767,9 @@ function openModal(title, body){
 }
 function closeModal(){
   $('#modal').classList.remove('open');
+}
+function closeSheet(){
+  $('#sheetOverlay').classList.remove('open');
 }
 
 function field(label, name, type='text', value='', opts='', extra=''){
@@ -953,9 +988,10 @@ function del(kind, id){
 function eventRows(items){
   if(!items.length) return '<div class="empty">No hay próximas presentaciones agendadas.</div>';
   return items.map(e => {
+    const col = statusColor(e.status);
     const balance = Math.max(0, (+e.amount||0) - (+e.deposit||0));
     const wa = waLink(e.phone, `Hola ${e.client||''}, te saludamos de ${db.group.name} respecto a tu evento "${e.title}" el ${e.date}.`);
-    return `<div class="event-item">
+    return `<div class="event-item st-${col}">
       <div class="between">
         <div>
           <b>${esc(e.title)}</b>
@@ -967,7 +1003,7 @@ function eventRows(items){
         <div class="event-meta">
           <span>Cliente: <b>${esc(e.client||'—')}</b></span>
           <span>Total: ${money(e.amount)}</span>
-          <span>Resta: <b style="color:${balance>0?'var(--gold)':'var(--green)'}">${money(balance)}</b></span>
+          <span>Resta: <b style="color:${balance>0?'var(--gold)':'var(--st-green)'}">${money(balance)}</b></span>
         </div>
         <div class="row" style="gap:6px">
           ${wa ? `<a class="btn small whatsapp" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
@@ -998,7 +1034,7 @@ function dashboard(){
   <div class="grid stats">
     <div class="card stat-card"><div class="stat-label">Próximas presentaciones</div><div class="stat-value">${upcoming.length}</div><div class="stat-note">Eventos activos en agenda</div></div>
     <div class="card stat-card"><div class="stat-label">Integrantes activos</div><div class="stat-value">${db.members.filter(m => m.status !== 'Inactivo').length}</div><div class="stat-note">Músicos disponibles</div></div>
-    <div class="card stat-card"><div class="stat-label">Ingresos realizados</div><div class="stat-value">${money(income)}</div><div class="stat-note">Eventos concluidos</div></div>
+    <div class="card stat-card"><div class="stat-label">Ingresos realizados</div><div class="stat-value" style="color:var(--st-green)">${money(income)}</div><div class="stat-note">Eventos concluidos</div></div>
     <div class="card stat-card"><div class="stat-label">Saldos por cobrar</div><div class="stat-value" style="color:var(--gold)">${money(pending)}</div><div class="stat-note">Pendiente de liquidar</div></div>
   </div>
 
@@ -1013,7 +1049,7 @@ function dashboard(){
     <div class="card">
       <h2>Resumen operativo</h2>
       <div class="event-item"><div class="between"><span class="muted">Gastos acumulados</span><b>${money(out)}</b></div></div>
-      <div class="event-item"><div class="between"><span class="muted">Balance neto estimado</span><b style="color:${income-out>=0?'var(--green)':'var(--red)'}">${money(income - out)}</b></div></div>
+      <div class="event-item"><div class="between"><span class="muted">Balance neto estimado</span><b style="color:${income-out>=0?'var(--st-green)':'var(--st-red)'}">${money(income - out)}</b></div></div>
       <div class="event-item"><div class="between"><span class="muted">Cotizaciones registradas</span><b>${db.quotes.length}</b></div></div>
       <div class="event-item"><div class="between"><span class="muted">Clientes en cartera</span><b>${db.clients.length}</b></div></div>
       <div class="event-item"><div class="between"><span class="muted">Canciones en repertorio</span><b>${db.songs.length}</b></div></div>
@@ -1067,20 +1103,6 @@ function calendar(){
 }
 function moveMonth(n){ calDate.setMonth(calDate.getMonth() + n); render(); }
 
-  function statusLegend(){
-  const items = [
-    ['Realizado', 'var(--st-green)'],
-    ['Confirmado', 'var(--st-yellow)'],
-    ['Apartado', 'var(--st-amber)'],
-    ['Cotización enviada', 'var(--st-purple)'],
-    ['Solicitud', 'var(--st-blue)'],
-    ['Cancelado', 'var(--st-red)']
-  ];
-  return `<div class="legend">${items.map(([label, col]) =>
-    `<span class="legend-item"><span class="legend-dot" style="background:${col}"></span>${label}</span>`
-  ).join('')}</div>`;
-}
-
 function tablePage(title, desc, headers, rows, button, toolbar=''){
   return `
   <div class="page-head">
@@ -1103,7 +1125,7 @@ function eventsPage(){
     .filter(e => (!st || e.status === st) && (!q || `${e.title} ${e.client} ${e.city}`.toLowerCase().includes(q)))
     .sort((a,b) => (a.date||'').localeCompare(b.date||''));
 
-  const toolbar = `<div class="toolbar">
+  const toolbar = `${statusLegend()}<div class="toolbar">
     <input type="search" placeholder="Buscar por evento, cliente o ciudad..." value="${esc(filters.eventsQuery)}" oninput="filters.eventsQuery=this.value;render()">
     <select onchange="filters.eventsStatus=this.value;render()">
       <option value="">Todos los estados</option>
@@ -1112,9 +1134,10 @@ function eventsPage(){
   </div>`;
 
   const rows = list.map(e => {
+    const col = statusColor(e.status);
     const rest = Math.max(0, (+e.amount||0) - (+e.deposit||0));
     const wa = waLink(e.phone, `Hola ${e.client||''}, te contactamos de ${db.group.name} por el evento "${e.title}".`);
-    return `<tr>
+    return `<tr class="row-st-${col}">
       <td data-label="Evento"><div><b>${esc(e.title)}</b><div class="muted" style="font-size:12px">${esc(e.type||'')}</div></div></td>
       <td data-label="Fecha y hora"><div>${esc(e.date||'—')}<div class="muted" style="font-size:12px">${esc(e.start||'')} ${e.end ? '– '+esc(e.end) : ''}</div></div></td>
       <td data-label="Cliente / Lugar"><div>${esc(e.client||'—')}<div class="muted" style="font-size:12px">${esc(e.city||'')}</div></div></td>
@@ -1187,19 +1210,63 @@ function quotesPage(){
 function printQuote(id){
   const q = db.quotes.find(x => x.id === id);
   if(!q) return;
-  const w = window.open('','_blank');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Cotización - ${esc(q.client)}</title>
-  <style>body{font:15px/1.6 Arial,sans-serif;padding:42px;color:#1e2024;max-width:740px;margin:auto}h1{letter-spacing:2px;margin-bottom:2px}hr{border:0;border-top:1px solid #ddd;margin:22px 0}.box{background:#f7f7f8;padding:16px;border-radius:8px}</style>
-  </head><body><h1>${esc(db.group.name)}</h1><div style="color:#666">${esc(db.group.city)}</div><hr>
-  <h2>COTIZACIÓN DE SERVICIO MUSICAL</h2>
-  <p><b>Cliente:</b> ${esc(q.client)}<br><b>Teléfono:</b> ${esc(q.phone||'—')}<br><b>Fecha del evento:</b> ${esc(q.eventDate||q.date)}</p>
-  <div class="box"><b>Descripción del servicio:</b><p>${esc(q.description)}</p><b>Duración:</b> ${esc(q.duration||'Por definir')}</div>
-  <h2>Total: ${money(q.amount)}</h2>
-  <p><b>Anticipo solicitado:</b> ${money(q.deposit)}<br><b>Saldo restante:</b> ${money((+q.amount||0)-(+q.deposit||0))}</p>
-  <p style="font-size:13px;color:#555"><b>Vigencia:</b> ${esc(q.validity||'7 días')}<br>${esc(q.terms||'')}</p>
-  </body></html>`);
-  w.document.close();
-  w.print();
+  const rest = Math.max(0, (+q.amount||0) - (+q.deposit||0));
+
+  $('#sheetContent').innerHTML = `
+    <div style="background:#0a0a0c;color:#ffffff;padding:24px 28px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+        <img src="./assets/logo-trayectoria.jpg" alt="Trayectoria Sierreña" onerror="this.style.display='none'" style="height:74px;width:auto;object-fit:contain;display:block">
+        <div>
+          <div style="font-size:13px;color:#d8af6a;font-weight:700;letter-spacing:1.2px;text-transform:uppercase">${esc(db.group.name)}</div>
+          <div style="color:#b6bcc6;font-size:13px;margin-top:2px">${esc(db.group.city)}</div>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:13px;color:#b6bcc6">
+        <b style="color:#ffffff;font-size:16px;letter-spacing:1px">COTIZACIÓN</b><br>
+        Emisión: ${esc(q.date || today())}
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0 20px;font-size:14px">
+      <div style="padding:12px 14px;border:1px solid #e5e7eb;border-radius:8px">
+        <div style="color:#666;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Cliente</div>
+        <b style="font-size:16px;color:#111">${esc(q.client)}</b><br>
+        <span style="color:#444">Tel: ${esc(q.phone || '—')}</span>
+      </div>
+      <div style="padding:12px 14px;border:1px solid #e5e7eb;border-radius:8px">
+        <div style="color:#666;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Fecha del evento</div>
+        <b style="font-size:16px;color:#111">${esc(q.eventDate || q.date || 'Por definir')}</b><br>
+        <span style="color:#444">Duración: ${esc(q.duration || 'Por definir')}</span>
+      </div>
+    </div>
+
+    <div style="background:#f6f7f9;border:1px solid #e2e5ea;padding:18px 20px;border-radius:8px;margin-bottom:24px">
+      <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#555;margin-bottom:6px">Descripción del servicio</div>
+      <div style="white-space:pre-line;color:#1c1e22">${esc(q.description)}</div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px">
+      <tr>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;color:#444">Importe total del servicio</td>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:700;font-size:18px;color:#111">${money(q.amount)}</td>
+      </tr>
+      <tr>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;color:#444">Anticipo para apartar fecha</td>
+        <td style="padding:10px 0;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600">${money(q.deposit)}</td>
+      </tr>
+      <tr>
+        <td style="padding:12px 0;font-weight:700;color:#111">Saldo restante a liquidar</td>
+        <td style="padding:12px 0;text-align:right;font-weight:700;font-size:16px;color:#111">${money(rest)}</td>
+      </tr>
+    </table>
+
+    <div style="border-top:1px solid #ddd;padding-top:14px;font-size:13px;color:#555">
+      <b>Vigencia de la cotización:</b> ${esc(q.validity || '7 días')}<br>
+      ${q.terms ? `<div style="margin-top:6px;white-space:pre-line"><b>Condiciones:</b> ${esc(q.terms)}</div>` : ''}
+    </div>
+  `;
+
+  $('#sheetOverlay').classList.add('open');
 }
 
 function financePage(){
@@ -1225,10 +1292,10 @@ function financePage(){
     <button class="btn primary" onclick="expenseForm()">＋ Registrar gasto</button>
   </div>
   <div class="grid stats">
-    <div class="card"><div class="stat-label">Ingresos realizados</div><div class="stat-value">${money(earned)}</div></div>
+    <div class="card"><div class="stat-label">Ingresos realizados</div><div class="stat-value" style="color:var(--st-green)">${money(earned)}</div></div>
     <div class="card"><div class="stat-label">Anticipos activos</div><div class="stat-value">${money(deposit)}</div></div>
     <div class="card"><div class="stat-label">Gastos registrados</div><div class="stat-value">${money(expenses)}</div></div>
-    <div class="card"><div class="stat-label">Resultado estimado</div><div class="stat-value" style="color:${earned-expenses>=0?'var(--green)':'var(--red)'}">${money(earned - expenses)}</div></div>
+    <div class="card"><div class="stat-label">Resultado estimado</div><div class="stat-value" style="color:${earned-expenses>=0?'var(--st-green)':'var(--st-red)'}">${money(earned - expenses)}</div></div>
   </div>
   <div class="card table-wrap">
     <div class="between" style="margin-bottom:14px"><h2 style="margin:0">Registro de gastos</h2><span class="muted">${db.expenses.length} movimientos</span></div>
