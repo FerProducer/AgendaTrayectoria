@@ -50,13 +50,33 @@
 .tag.blue{background:rgba(123,168,234,.16);color:var(--st-blue)}
 .tag.purple{background:rgba(167,139,250,.16);color:var(--st-purple)}
 
-.cal-event{border-left:3px solid currentColor}
+.cal-event{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  border-left:3px solid currentColor;
+  padding:4px 6px;
+  border-radius:5px;
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:11px;
+  font-weight:500;
+}
 .cal-event.green{background:rgba(94,196,142,.22);color:#9be6be}
+.cal-event.green:hover{background:rgba(94,196,142,.34)}
 .cal-event.yellow{background:rgba(242,201,76,.22);color:#fae08c}
+.cal-event.yellow:hover{background:rgba(242,201,76,.34)}
 .cal-event.red{background:rgba(234,123,123,.2);color:#f5a9a9;text-decoration:line-through;opacity:.8}
+.cal-event.red:hover{background:rgba(234,123,123,.32)}
 .cal-event.amber{background:rgba(229,152,84,.22);color:#f3bc89}
+.cal-event.amber:hover{background:rgba(229,152,84,.34)}
 .cal-event.blue{background:rgba(123,168,234,.22);color:#b2d0f7}
+.cal-event.blue:hover{background:rgba(123,168,234,.34)}
 .cal-event.purple{background:rgba(167,139,250,.22);color:#cbb7fc}
+.cal-event.purple:hover{background:rgba(167,139,250,.34)}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
