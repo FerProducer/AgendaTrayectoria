@@ -8,7 +8,7 @@
   "lang": "es-MX",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "https://github.com/FerProducer/AgendaTrayectoria/blob/main/assets/fondo%20gris.png?raw=true",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
