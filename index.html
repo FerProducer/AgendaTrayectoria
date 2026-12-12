@@ -11,37 +11,23 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Agenda Musical | Gestión de agrupación</title>
 <style>
-/* Dentro de :root */
---st-green:#5ec48e;
---st-yellow:#f2c94c;
---st-red:#ea7b7b;
---st-amber:#e59854;
---st-blue:#7ba8ea;
---st-purple:#a78bfa;
-
-/* Clases nuevas */
-.event-item{border-left:4px solid var(--line)}
-.event-item.st-green{border-left-color:var(--st-green)}
-.event-item.st-yellow{border-left-color:var(--st-yellow)}
-.event-item.st-red{border-left-color:var(--st-red);opacity:.78}
-.event-item.st-amber{border-left-color:var(--st-amber)}
-.event-item.st-blue{border-left-color:var(--st-blue)}
-.event-item.st-purple{border-left-color:var(--st-purple)}
-
-.tag.green{background:rgba(94,196,142,.16);color:var(--st-green)}
-.tag.yellow{background:rgba(242,201,76,.16);color:var(--st-yellow)}
-.tag.red{background:rgba(234,123,123,.16);color:var(--st-red)}
-.tag.amber{background:rgba(229,152,84,.16);color:var(--st-amber)}
-.tag.blue{background:rgba(123,168,234,.16);color:var(--st-blue)}
-.tag.purple{background:rgba(167,139,250,.16);color:var(--st-purple)}
-
-.cal-event{border-left:3px solid currentColor}
-.cal-event.green{background:rgba(94,196,142,.22);color:#9be6be}
-.cal-event.yellow{background:rgba(242,201,76,.22);color:#fae08c}
-.cal-event.red{background:rgba(234,123,123,.2);color:#f5a9a9;text-decoration:line-through;opacity:.8}
-.cal-event.amber{background:rgba(229,152,84,.22);color:#f3bc89}
-.cal-event.blue{background:rgba(123,168,234,.22);color:#b2d0f7}
-.cal-event.purple{background:rgba(167,139,250,.22);color:#cbb7fc}
+:root{
+  --bg:#0f1013;
+  --surface:#16181d;
+  --panel:#1c1f26;
+  --panel2:#252932;
+  --line:#2e333e;
+  --line-soft:#232730;
+  --text:#f5f5f3;
+  --muted:#9ca3af;
+  --gold:#d8af6a;
+  --gold-dim:rgba(216,175,106,.14);
+  --green:#5ec48e;
+  --red:#ea7b7b;
+  --blue:#7ba8ea;
+  --radius:14px;
+  --radius-sm:9px;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
@@ -581,19 +567,24 @@ function waLink(phone, text=''){
   return `https://wa.me/${full}${text ? '?text=' + encodeURIComponent(text) : ''}`;
 }
 
-function statusColor(s){
-  return {
-    'Realizado':'green',
-    'Confirmado':'yellow',
-    'Cancelado':'red',
-    'Apartado':'amber',
-    'Cotización enviada':'purple',
-    'Solicitud':'blue'
-  }[s] || 'blue';
-}
-
 function statusTag(s){
-  return `<span class="tag ${statusColor(s)}">${esc(s || 'Pendiente')}</span>`;
+  const c = {
+    'Confirmado':'green',
+    'Realizado':'blue',
+    'Apartado':'gold',
+    'Solicitud':'blue',
+    'Cotización enviada':'gold',
+    'Enviada':'gold',
+    'Aceptada':'green',
+    'Cancelado':'red',
+    'Activo':'green',
+    'Inactivo':'red',
+    'Disponible':'green',
+    'En reparación':'gold',
+    'Prestado':'blue',
+    'Baja':'red'
+  }[s] || '';
+  return `<span class="tag ${c}">${esc(s || 'Pendiente')}</span>`;
 }
 
 function toggleSidebar(force){
