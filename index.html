@@ -967,12 +967,13 @@ function calendar(){
 
   return `
   <div class="page-head">
-    <div><h1>Mi agenda</h1><div class="sub">Vista mensual de presentaciones</div></div>
+    <div><h1>Mi agenda</h1><div class="sub">Vista mensual codificada por estado de presentación</div></div>
     <div class="row">
       <button class="btn" onclick="calDate=new Date();render()">Hoy</button>
       <button class="btn primary" onclick="eventForm()">＋ Nuevo evento</button>
     </div>
   </div>
+  ${statusLegend()}
   <div class="card">
     <div class="calendar-head">
       <button class="btn small" onclick="moveMonth(-1)">‹ Anterior</button>
@@ -983,16 +984,33 @@ function calendar(){
       ${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
       ${days.map(d => {
         const ds = localDateStr(d);
-        const ev = db.events.filter(e => e.date === ds && e.status !== 'Cancelado');
+        const ev = db.events.filter(e => e.date === ds);
         return `<div class="day ${d.getMonth()!==m?'muted-day':''} ${ds===t?'today':''}">
           <div class="daynum">${d.getDate()}</div>
-          ${ev.map(e => `<button class="cal-event" onclick="eventForm('${e.id}')" title="${esc(e.title)}">${esc(e.start||'')} ${esc(e.title)}</button>`).join('')}
+          ${ev.map(e => {
+            const col = statusColor(e.status);
+            return `<button class="cal-event ${col}" onclick="eventForm('${e.id}')" title="${esc(e.title)} (${esc(e.status||'Solicitud')})">${esc(e.start||'')} ${esc(e.title)}</button>`;
+          }).join('')}
         </div>`;
       }).join('')}
     </div>
   </div>`;
 }
 function moveMonth(n){ calDate.setMonth(calDate.getMonth() + n); render(); }
+
+  function statusLegend(){
+  const items = [
+    ['Realizado', 'var(--st-green)'],
+    ['Confirmado', 'var(--st-yellow)'],
+    ['Apartado', 'var(--st-amber)'],
+    ['Cotización enviada', 'var(--st-purple)'],
+    ['Solicitud', 'var(--st-blue)'],
+    ['Cancelado', 'var(--st-red)']
+  ];
+  return `<div class="legend">${items.map(([label, col]) =>
+    `<span class="legend-item"><span class="legend-dot" style="background:${col}"></span>${label}</span>`
+  ).join('')}</div>`;
+}
 
 function tablePage(title, desc, headers, rows, button, toolbar=''){
   return `
