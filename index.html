@@ -1,93 +1,1259 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171717"><meta name="description" content="Agenda y gestión privada para agrupaciones musicales">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121316">
+<meta name="description" content="Agenda y gestión privada para agrupaciones musicales">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Agenda Musical | Gestión de agrupación</title>
 <style>
-:root{--bg:#101113;--panel:#191b1f;--panel2:#22252a;--line:#30343b;--text:#f4f4f2;--muted:#a1a6ad;--gold:#d6ad68;--green:#69bd91;--red:#e47d7d;--blue:#83aee8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#151619;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}.brand{padding:6px 12px 24px}.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);margin-top:4px}.nav-label{font-size:10px;color:#747a83;letter-spacing:1.5px;padding:15px 12px 7px}.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#b9bdc3;padding:11px 12px;border-radius:9px;text-align:left;margin:2px 0}.nav button.active,.nav button:hover{background:#292b30;color:white}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.main{min-width:0}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#141518}.top small{color:var(--muted)}.content{padding:28px 30px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}.page-head h1{font-size:25px;margin:0}.sub{color:var(--muted);margin-top:4px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:8px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#171717;font-weight:700}.btn.danger{color:var(--red)}.btn.small{padding:5px 9px;font-size:12px}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:26px;font-weight:700;margin-top:7px}.stat-note{font-size:11px;color:var(--muted);margin-top:3px}.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.event{padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:#30343a;color:#c9cdd2;display:inline-block}.tag.green{background:#18392b;color:#8ed6ad}.tag.gold{background:#443722;color:#e7c88e}.tag.red{background:#432727;color:#f0a1a1}.tag.blue{background:#20334b;color:#a8c9f4}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted);font-weight:600}td{font-size:13px}.empty{text-align:center;color:var(--muted);padding:30px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#111316;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.modal-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.day{min-height:112px;padding:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px}.day.muted-day{opacity:.35}.daynum{font-weight:700}.cal-event{display:block;background:#453a27;color:#f1d6a2;padding:3px 5px;border-radius:4px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.checkline{display:flex;gap:8px;align-items:center;margin:7px 0}.checkline input{width:auto}.notice{padding:12px;border:1px solid #65502e;background:#292318;border-radius:9px;color:#e7d2a9;margin-bottom:16px}.hidden{display:none!important}.mobile-menu{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:4;left:-260px;width:245px;transition:.2s}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.content{padding:20px 15px}.top{padding:0 15px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.page-head{align-items:flex-start}.day{min-height:85px;padding:4px}.cal-event{font-size:9px}}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.page-head h1{font-size:21px}.top small{display:none}.day{min-height:70px;font-size:10px}}
+:root{
+  --bg:#0f1013;
+  --surface:#16181d;
+  --panel:#1c1f26;
+  --panel2:#252932;
+  --line:#2e333e;
+  --line-soft:#232730;
+  --text:#f5f5f3;
+  --muted:#9ca3af;
+  --gold:#d8af6a;
+  --gold-dim:rgba(216,175,106,.14);
+  --green:#5ec48e;
+  --red:#ea7b7b;
+  --blue:#7ba8ea;
+  --radius:14px;
+  --radius-sm:9px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:400 14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:background .15s,border-color .15s,transform .1s,opacity .15s}
+button:active{transform:scale(.98)}
+
+/* Layout principal */
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+.sidebar{
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  padding:22px 14px calc(22px + env(safe-area-inset-bottom));
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(2px);
+  z-index:25;
+}
+.sidebar-backdrop.open{display:block}
+.brand{padding:6px 12px 20px;border-bottom:1px solid var(--line-soft);margin-bottom:8px}
+.brand b{font-size:17px;letter-spacing:1.8px;display:block;color:var(--gold)}
+.brand small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-label{font-size:10px;font-weight:700;color:#6f7684;letter-spacing:1.5px;padding:14px 12px 6px}
+.nav button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#b6bcc6;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  text-align:left;
+  min-height:40px;
+}
+.nav button .nav-left{display:flex;align-items:center;gap:11px;min-width:0}
+.nav button .ico{width:18px;text-align:center;opacity:.85;flex-shrink:0}
+.nav button:hover{background:var(--panel);color:#fff}
+.nav button.active{background:var(--gold-dim);color:var(--gold);font-weight:600;box-shadow:inset 3px 0 0 var(--gold)}
+.nav-badge{
+  font-size:11px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:99px;
+  background:var(--panel2);
+  color:var(--text);
+}
+.nav button.active .nav-badge{background:var(--gold);color:#141518}
+
+/* Topbar y contenedor */
+.main{min-width:0;display:flex;flex-direction:column}
+.top{
+  min-height:68px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 28px;
+  background:rgba(22,24,29,.92);
+  backdrop-filter:blur(8px);
+  position:sticky;
+  top:0;
+  z-index:15;
+}
+.top-left{display:flex;align-items:center;gap:12px;min-width:0}
+.top-title-wrap{min-width:0}
+.top-title-wrap b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{color:var(--muted);font-size:12px;display:block;text-transform:capitalize}
+.content{padding:26px 28px 48px;max-width:1440px;width:100%;margin:0 auto}
+
+/* Encabezados de sección */
+.page-head{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  align-items:flex-end;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+.page-head h1{font-size:24px;line-height:1.2;margin:0;letter-spacing:-.3px}
+.sub{color:var(--muted);margin-top:5px;font-size:13px}
+
+/* Botones */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:var(--text);
+  padding:9px 14px;
+  min-height:38px;
+  border-radius:var(--radius-sm);
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.btn:hover{border-color:#444b5a;background:#2c313c}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#141518;font-weight:700}
+.btn.primary:hover{background:#e2bc7b;border-color:#e2bc7b}
+.btn.danger{color:var(--red);border-color:rgba(234,123,123,.25);background:rgba(234,123,123,.06)}
+.btn.danger:hover{background:rgba(234,123,123,.14);border-color:rgba(234,123,123,.45)}
+.btn.whatsapp{color:#7ee2a8;border-color:rgba(94,196,142,.28);background:rgba(94,196,142,.08)}
+.btn.whatsapp:hover{background:rgba(94,196,142,.16)}
+.btn.small{padding:6px 10px;min-height:32px;font-size:12px}
+
+/* Grid y Tarjetas */
+.grid{display:grid;gap:18px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  min-width:0;
+}
+.stat-card{position:relative;overflow:hidden}
+.stat-label{color:var(--muted);font-size:12px;font-weight:500}
+.stat-value{font-size:25px;font-weight:700;margin-top:8px;letter-spacing:-.4px}
+.stat-note{font-size:11px;color:var(--muted);margin-top:4px}
+.two{grid-template-columns:1.4fr 1fr}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+h2{font-size:16px;margin:0 0 14px;font-weight:600}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+/* Listado de eventos en dashboard */
+.event-item{
+  padding:14px 0;
+  border-bottom:1px solid var(--line-soft);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.event-item:last-child{border-bottom:0;padding-bottom:0}
+.event-item:first-of-type{padding-top:4px}
+.event-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+/* Tags */
+.tag{
+  font-size:11px;
+  font-weight:600;
+  padding:4px 9px;
+  border-radius:99px;
+  background:#2d323d;
+  color:#cfd4dc;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+.tag.green{background:rgba(94,196,142,.15);color:#8ce0b3}
+.tag.gold{background:rgba(216,175,106,.16);color:#ebd09e}
+.tag.red{background:rgba(234,123,123,.15);color:#f3a4a4}
+.tag.blue{background:rgba(123,168,234,.16);color:#a8c9f4}
+
+/* Barra de filtros */
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.toolbar input,.toolbar select{width:auto;min-width:200px;flex:1 1 220px}
+.toolbar select{flex:0 1 200px}
+
+/* Tablas responsivas */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600;background:rgba(0,0,0,.14)}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+tbody tr:last-child td{border-bottom:0}
+td{font-size:13px}
+.actions-cell{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.empty{text-align:center;color:var(--muted);padding:38px 16px;font-size:13px}
+
+/* Formularios */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;min-width:0}
+.field label{font-size:12px;font-weight:500;color:#b8bec8}
+input,select,textarea{
+  width:100%;
+  background:#121418;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  min-height:40px;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(216,175,106,.14);
+}
+textarea{min-height:80px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.full{grid-column:1/-1}
+.check-grid{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.checkline{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:7px 11px;
+  border-radius:8px;
+  background:#121418;
+  border:1px solid var(--line);
+  font-size:13px;
+  cursor:pointer;
+}
+.checkline input{width:auto;min-height:auto;margin:0;accent-color:var(--gold)}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:40;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:min(740px,100%);
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px 24px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--line-soft);
+}
+.modal-head h2{margin:0;font-size:18px}
+
+/* Calendario */
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.calendar-scroll{overflow-x:auto}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.cal-dow{
+  padding:9px 6px;
+  background:var(--panel2);
+  color:var(--muted);
+  font-weight:700;
+  font-size:11px;
+  text-align:center;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.day{
+  min-height:108px;
+  padding:7px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  background:rgba(255,255,255,.01);
+  min-width:0;
+}
+.day.muted-day{opacity:.36;background:transparent}
+.day.today{background:rgba(216,175,106,.06)}
+.day.today .daynum{
+  background:var(--gold);
+  color:#141518;
+  padding:1px 6px;
+  border-radius:6px;
+  display:inline-block;
+}
+.daynum{font-weight:700;font-size:12px;margin-bottom:4px}
+.cal-event{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:0;
+  background:#3e3321;
+  color:#f4dca9;
+  padding:4px 6px;
+  border-radius:5px;
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:11px;
+}
+.cal-event:hover{background:#52432b}
+
+/* Avisos y Toast */
+.notice{
+  padding:14px 16px;
+  border:1px solid rgba(216,175,106,.35);
+  background:rgba(216,175,106,.08);
+  border-radius:10px;
+  color:#ead5ad;
+  font-size:13px;
+  line-height:1.5;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--panel2);
+  border:1px solid var(--gold);
+  color:var(--text);
+  padding:11px 16px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:500;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  z-index:60;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.hidden{display:none!important}
+.mobile-menu{display:none}
+
+/* Tablet y Móvil */
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;
+    z-index:30;
+    left:-270px;
+    width:260px;
+    transition:left .22s ease;
+  }
+  .sidebar.open{left:0}
+  .mobile-menu{display:inline-flex}
+  .content{padding:20px 16px 40px}
+  .top{padding:10px 16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .two,.three{grid-template-columns:1fr}
+}
+
+/* Tablas convertidas a tarjetas en móvil para evitar scroll horizontal incómodo */
+@media(max-width:720px){
+  .responsive-table thead{display:none}
+  .responsive-table,.responsive-table tbody,.responsive-table tr,.responsive-table td{display:block;width:100%}
+  .responsive-table tr{
+    background:rgba(255,255,255,.02);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-bottom:12px;
+  }
+  .responsive-table tr:last-child{margin-bottom:0}
+  .responsive-table td{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    padding:6px 0;
+    border-bottom:1px solid var(--line-soft);
+    text-align:right;
+  }
+  .responsive-table td:last-child{border-bottom:0;padding-top:10px;justify-content:flex-end}
+  .responsive-table td::before{
+    content:attr(data-label);
+    font-size:11px;
+    font-weight:600;
+    color:var(--muted);
+    text-align:left;
+    flex-shrink:0;
+  }
+  .responsive-table td.empty{display:block;text-align:center}
+  .responsive-table td.empty::before{display:none}
+  .actions-cell{width:100%;justify-content:flex-end}
+  .day{min-height:76px;padding:4px}
+  .cal-event{font-size:9.5px;padding:2px 4px}
+}
+
+@media(max-width:520px){
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-value{font-size:21px}
+  .card{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .page-head h1{font-size:21px}
+  .page-head .btn.primary{width:100%}
+  .top-status{display:none}
+  .top small{display:none}
+  .modal{padding:10px;align-items:flex-end}
+  .modal-box{padding:18px 16px;border-radius:16px 16px 12px 12px;max-height:88vh}
+}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar"><div class="brand"><b>AGENDA MUSICAL</b><small>Gestión privada de agrupación</small></div>
-<nav class="nav">
-<div class="nav-label">GENERAL</div>
-<button class="active" data-page="dashboard">◫ &nbsp;Dashboard</button>
-<button data-page="calendar">▦ &nbsp;Mi agenda</button>
-<button data-page="events">♫ &nbsp;Presentaciones</button>
-<button data-page="members">♟ &nbsp;Integrantes</button>
-<button data-page="clients">◎ &nbsp;Clientes</button>
-<div class="nav-label">OPERACIÓN</div>
-<button data-page="quotes">▤ &nbsp;Cotizaciones</button>
-<button data-page="finance">＄ &nbsp;Finanzas</button>
-<button data-page="repertoire">♫ &nbsp;Repertorio</button>
-<button data-page="equipment">▣ &nbsp;Equipo</button>
-<button data-page="notifications">♧ &nbsp;Avisos</button>
-<div class="nav-label">SISTEMA</div>
-<button data-page="settings">⚙ &nbsp;Configuración y respaldo</button>
-</nav></aside>
-<main class="main"><header class="top"><div class="row"><button class="btn mobile-menu" id="menuBtn">☰</button><div><b id="topTitle">Dashboard</b><br><small id="todayLabel"></small></div></div><div class="row"><span class="tag green">● Datos guardados en este dispositivo</span><button class="btn small" id="quickAdd">＋ Nuevo evento</button></div></header>
-<div class="content" id="view"></div></main></div>
-<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Nuevo registro</h2><button class="btn small" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+  <div class="sidebar-backdrop" id="backdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <b>AGENDA MUSICAL</b>
+      <small id="brandGroupName">Gestión privada de agrupación</small>
+    </div>
+    <nav class="nav" id="navMenu">
+      <div class="nav-label">GENERAL</div>
+      <button class="active" data-page="dashboard"><span class="nav-left"><span class="ico">◫</span>Dashboard</span></button>
+      <button data-page="calendar"><span class="nav-left"><span class="ico">▦</span>Mi agenda</span></button>
+      <button data-page="events"><span class="nav-left"><span class="ico">♫</span>Presentaciones</span><span class="nav-badge" id="badgeEvents">0</span></button>
+      <button data-page="members"><span class="nav-left"><span class="ico">♟</span>Integrantes</span></button>
+      <button data-page="clients"><span class="nav-left"><span class="ico">◎</span>Clientes</span></button>
+      <div class="nav-label">OPERACIÓN</div>
+      <button data-page="quotes"><span class="nav-left"><span class="ico">▤</span>Cotizaciones</span></button>
+      <button data-page="finance"><span class="nav-left"><span class="ico">＄</span>Finanzas</span></button>
+      <button data-page="repertoire"><span class="nav-left"><span class="ico">♪</span>Repertorio</span></button>
+      <button data-page="equipment"><span class="nav-left"><span class="ico">▣</span>Equipo</span></button>
+      <button data-page="notifications"><span class="nav-left"><span class="ico">♧</span>Avisos</span><span class="nav-badge" id="badgeNotices">0</span></button>
+      <div class="nav-label">SISTEMA</div>
+      <button data-page="settings"><span class="nav-left"><span class="ico">⚙</span>Configuración</span></button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-left">
+        <button class="btn mobile-menu" id="menuBtn" aria-label="Abrir menú">☰</button>
+        <div class="top-title-wrap">
+          <b id="topTitle">Dashboard</b>
+          <small id="todayLabel"></small>
+        </div>
+      </div>
+      <div class="row">
+        <span class="tag green top-status">● Guardado local</span>
+        <button class="btn primary small" id="quickAdd">＋ Nuevo evento</button>
+      </div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">Nuevo registro</h2>
+      <button class="btn small" id="closeModal" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const today=()=>new Date().toISOString().slice(0,10);
-const money=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(Number(n)||0);
-const uid=()=>Math.random().toString(36).slice(2,10);
-const defaultData={group:{name:'Mi agrupación',city:'Delicias, Chihuahua',currency:'MXN',travelBuffer:60},members:[],clients:[],events:[],quotes:[],songs:[],equipment:[],expenses:[],notices:[]};
-let db=JSON.parse(localStorage.getItem('agendaMusicalDB')||'null')||defaultData;
-let page='dashboard',calDate=new Date();
-function save(){localStorage.setItem('agendaMusicalDB',JSON.stringify(db));}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function statusTag(s){let c={'Confirmado':'green','Realizado':'blue','Apartado':'gold','Solicitud':'blue','Cotización enviada':'gold','Cancelado':'red'}[s]||'';return `<span class="tag ${c}">${esc(s||'Pendiente')}</span>`}
-function setPage(p){page=p;$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#sidebar').classList.remove('open');render();}
-$$('.nav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');$('#closeModal').onclick=closeModal;$('#quickAdd').onclick=()=>eventForm();
-function openModal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('open')}
-function closeModal(){$('#modal').classList.remove('open')}
-function field(label,name,type='text',value='',opts=''){return `<div class="field"><label>${label}</label>${type==='textarea'?`<textarea name="${name}">${esc(value)}</textarea>`:type==='select'?`<select name="${name}">${opts}</select>`:`<input name="${name}" type="${type}" value="${esc(value)}">`}</div>`}
-function options(arr,sel){return arr.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('')}
-function formShell(fields,submit,label='Guardar'){return `<form id="dataForm"><div class="form-grid">${fields}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">${label}</button></div></form>`}
-function bindForm(fn){$('#dataForm').onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(e.target)));closeModal();save();render();}}
-function eventForm(id){let x=db.events.find(a=>a.id===id)||{};let memberOpts=db.members.map(m=>`<option value="${m.id}" ${(x.memberIds||[]).includes(m.id)?'selected':''}>${esc(m.name)}</option>`).join('');openModal(id?'Editar presentación':'Nueva presentación',formShell(
-field('Nombre del evento','title','text',x.title)+field('Cliente','client','text',x.client)+field('Teléfono','phone','tel',x.phone)+field('Fecha','date','date',x.date||today())+
-field('Hora de llegada','arrival','time',x.arrival)+field('Inicio','start','time',x.start)+field('Finalización','end','time',x.end)+field('Tipo de evento','type','select',x.type,options(['Boda','XV años','Cumpleaños','Serenata','Empresarial','Restaurante / bar','Evento público','Otro'],x.type))+
-field('Ciudad','city','text',x.city||db.group.city)+field('Dirección / ubicación','address','text',x.address)+field('Importe acordado (MXN)','amount','number',x.amount||0)+field('Anticipo recibido','deposit','number',x.deposit||0)+field('Gastos estimados','costs','number',x.costs||0)+field('Estado','status','select',x.status||'Solicitud',options(['Solicitud','Cotización enviada','Apartado','Confirmado','Realizado','Cancelado'],x.status))+
-`<div class="field full"><label>Integrantes convocados</label><div class="row">${db.members.length?db.members.map(m=>`<label class="checkline"><input type="checkbox" name="members" value="${m.id}" ${(x.memberIds||[]).includes(m.id)?'checked':''}>${esc(m.name)}</label>`).join(''):'Agrega integrantes primero'}</div></div>`+
-field('Equipo / logística','logistics','textarea',x.logistics)+field('Repertorio / notas','notes','textarea',x.notes), 'save'), 'Guardar presentación');
-bindForm(v=>{let obj={...x,...v,id:x.id||uid(),memberIds:$$('#dataForm [name=members]:checked').map(c=>c.value),amount:+v.amount,deposit:+v.deposit,costs:+v.costs};if(x.id)db.events=db.events.map(a=>a.id===x.id?obj:a);else db.events.push(obj);db.notices.unshift({id:uid(),date:today(),text:`Presentación "${obj.title}" registrada`,read:false});});}
-function memberForm(id){let x=db.members.find(a=>a.id===id)||{};openModal(id?'Editar integrante':'Nuevo integrante',formShell(field('Nombre','name','text',x.name)+field('Instrumento / función','role','text',x.role)+field('Teléfono','phone','tel',x.phone)+field('Correo','email','email',x.email)+field('Pago habitual por evento (MXN)','fee','number',x.fee||0)+field('Estado','status','select',x.status||'Activo',options(['Activo','Inactivo'],x.status))+field('Notas','notes','textarea',x.notes)));bindForm(v=>{let o={...x,...v,id:x.id||uid(),fee:+v.fee};db.members=x.id?db.members.map(a=>a.id===x.id?o:a):[...db.members,o];});}
-function clientForm(id){let x=db.clients.find(a=>a.id===id)||{};openModal(id?'Editar cliente':'Nuevo cliente',formShell(field('Nombre','name','text',x.name)+field('Teléfono','phone','tel',x.phone)+field('Correo','email','email',x.email)+field('Ciudad','city','text',x.city)+field('Notas / preferencias','notes','textarea',x.notes)));bindForm(v=>{let o={...x,...v,id:x.id||uid()};db.clients=x.id?db.clients.map(a=>a.id===x.id?o:a):[...db.clients,o];});}
-function simpleForm(kind,id){let arr=db[kind],x=arr.find(a=>a.id===id)||{},isSong=kind==='songs',isEquip=kind==='equipment';let fields=isSong?field('Canción','name','text',x.name)+field('Artista','artist','text',x.artist)+field('Tono','key','text',x.key)+field('Duración','duration','text',x.duration)+field('Categoría','category','text',x.category)+field('Notas','notes','textarea',x.notes):field('Equipo / artículo','name','text',x.name)+field('Categoría','category','text',x.category)+field('Cantidad','qty','number',x.qty||1)+field('Responsable','owner','text',x.owner)+field('Estado','status','select',x.status||'Disponible',options(['Disponible','En reparación','Prestado','Baja'],x.status))+field('Notas','notes','textarea',x.notes);openModal('songs'===kind?'Agregar canción':'Agregar equipo',formShell(fields));bindForm(v=>{let o={...x,...v,id:x.id||uid(),qty:+v.qty||1};db[kind]=x.id?arr.map(a=>a.id===x.id?o:a):[...arr,o];});}
-function quoteForm(){openModal('Nueva cotización',formShell(field('Cliente','client')+field('Teléfono','phone','tel')+field('Fecha del evento','date','date',today())+field('Descripción del servicio','description')+field('Duración','duration')+field('Importe (MXN)','amount','number')+field('Anticipo solicitado','deposit','number')+field('Vigencia','validity','text','7 días')+field('Condiciones','terms','textarea')));bindForm(v=>{db.quotes.push({...v,id:uid(),amount:+v.amount,deposit:+v.deposit,date:today(),status:'Enviada'});});}
-function expenseForm(){openModal('Registrar gasto',formShell(field('Concepto','concept')+field('Categoría','category','select','Transporte',options(['Transporte','Gasolina','Alimentación','Pago integrantes','Renta de equipo','Mantenimiento','Comisiones','Hospedaje','Otro']))+field('Fecha','date','date',today())+field('Importe (MXN)','amount','number')+field('Evento relacionado','event')+field('Notas','notes','textarea')));bindForm(v=>db.expenses.push({...v,id:uid(),amount:+v.amount}));}
-function del(kind,id){if(confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')){db[kind]=db[kind].filter(x=>x.id!==id);save();render();}}
-function eventRows(items){return items.length?items.map(e=>`<div class="event"><div class="between"><div><b>${esc(e.title)}</b><div class="muted">${esc(e.date||'Sin fecha')} · ${esc(e.start||'Hora pendiente')} · ${esc(e.city||'')}</div></div>${statusTag(e.status)}</div><div class="row muted" style="margin-top:7px"><span>Cliente: ${esc(e.client||'—')}</span><span>Importe: ${money(e.amount)}</span><button class="btn small" onclick="eventForm('${e.id}')">Editar</button></div></div>`).join(''):'<div class="empty">No hay presentaciones registradas.</div>'}
-function dashboard(){let upcoming=db.events.filter(e=>e.date>=today()&&e.status!=='Cancelado').sort((a,b)=>a.date.localeCompare(b.date));let income=db.events.filter(e=>e.status==='Realizado').reduce((s,e)=>s+(+e.amount||0),0);let out=db.expenses.reduce((s,e)=>s+(+e.amount||0),0);let pending=db.events.filter(e=>['Solicitud','Cotización enviada','Apartado','Confirmado'].includes(e.status)).reduce((s,e)=>s+Math.max(0,(+e.amount||0)-(+e.deposit||0)),0);
-return `<div class="page-head"><div><h1>Resumen general</h1><div class="sub">Panel operativo de ${esc(db.group.name)} · ${esc(db.group.city)}</div></div><button class="btn primary" onclick="eventForm()">＋ Registrar presentación</button></div>
-<div class="grid stats"><div class="card"><div class="stat-label">Próximas presentaciones</div><div class="stat-value">${upcoming.length}</div><div class="stat-note">Eventos futuros no cancelados</div></div><div class="card"><div class="stat-label">Integrantes activos</div><div class="stat-value">${db.members.filter(m=>m.status!=='Inactivo').length}</div><div class="stat-note">Músicos registrados</div></div><div class="card"><div class="stat-label">Ingresos de eventos realizados</div><div class="stat-value">${money(income)}</div><div class="stat-note">Importes brutos registrados</div></div><div class="card"><div class="stat-label">Saldos por cobrar</div><div class="stat-value">${money(pending)}</div><div class="stat-note">De eventos no cancelados</div></div></div>
-<div class="grid two"><div class="card"><div class="between"><h2>Próximas presentaciones</h2><button class="btn small" onclick="setPage('events')">Ver todas</button></div>${eventRows(upcoming.slice(0,5))}</div><div class="card"><h2>Resumen financiero</h2><div class="event"><div class="muted">Gastos registrados</div><b>${money(out)}</b></div><div class="event"><div class="muted">Cotizaciones enviadas</div><b>${db.quotes.length}</b></div><div class="event"><div class="muted">Clientes registrados</div><b>${db.clients.length}</b></div><div class="event"><div class="muted">Canciones en repertorio</div><b>${db.songs.length}</b></div></div></div>
-<div class="notice" style="margin-top:16px">Aviso: los datos se guardan localmente en este navegador. Para compartirlos en tiempo real entre integrantes y dispositivos será necesario conectar una base de datos y autenticación en servidor.</div>`}
-function calendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),days=[];for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);days.push(d)}let label=calDate.toLocaleDateString('es-MX',{month:'long',year:'numeric'});return `<div class="page-head"><div><h1>Agenda compartida</h1><div class="sub">Calendario mensual de la agrupación</div></div><button class="btn primary" onclick="eventForm()">＋ Nuevo evento</button></div><div class="card"><div class="calendar-head"><button class="btn" onclick="moveMonth(-1)">‹ Anterior</button><h2 style="margin:0;text-transform:capitalize">${label}</h2><button class="btn" onclick="moveMonth(1)">Siguiente ›</button></div><div class="calendar">${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].map(d=>`<div class="day" style="min-height:auto;background:#22252a;color:#a1a6ad;font-weight:bold">${d}</div>`).join('')}${days.map(d=>{let ds=d.toISOString().slice(0,10),ev=db.events.filter(e=>e.date===ds&&e.status!=='Cancelado');return `<div class="day ${d.getMonth()!==m?'muted-day':''}"><div class="daynum">${d.getDate()}</div>${ev.map(e=>`<button class="cal-event" onclick="eventForm('${e.id}')" title="${esc(e.title)}">${esc(e.start||'') } ${esc(e.title)}</button>`).join('')}</div>`}).join('')}</div></div>`}
-function moveMonth(n){calDate.setMonth(calDate.getMonth()+n);render()}
-function tablePage(title,desc,headers,rows,button){return `<div class="page-head"><div><h1>${title}</h1><div class="sub">${desc}</div></div>${button||''}</div><div class="card table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}" class="empty">No hay registros todavía.</td></tr>`}</tbody></table></div>`}
-function eventsPage(){let rows=db.events.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(e=>`<tr><td><b>${esc(e.title)}</b><br><span class="muted">${esc(e.type||'')}</span></td><td>${esc(e.date||'—')}<br>${esc(e.start||'')}–${esc(e.end||'')}</td><td>${esc(e.client||'—')}<br>${esc(e.city||'')}</td><td>${money(e.amount)}</td><td>${money(e.deposit)}</td><td>${statusTag(e.status)}</td><td><button class="btn small" onclick="eventForm('${e.id}')">Editar</button> <button class="btn small danger" onclick="del('events','${e.id}')">Eliminar</button></td></tr>`).join('');return tablePage('Presentaciones','Contrataciones, horarios, ubicación, logística e integrantes convocados.',['Evento','Fecha y horario','Cliente / ciudad','Importe','Anticipo','Estado','Acciones'],rows,`<button class="btn primary" onclick="eventForm()">＋ Nueva presentación</button>`)}
-function membersPage(){let rows=db.members.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.role||'—')}</td><td>${esc(m.phone||'—')}</td><td>${money(m.fee)}</td><td>${statusTag(m.status||'Activo')}</td><td><button class="btn small" onclick="memberForm('${m.id}')">Editar</button> <button class="btn small danger" onclick="del('members','${m.id}')">Eliminar</button></td></tr>`).join('');return tablePage('Integrantes','Directorio interno, funciones, contacto y pago habitual.',['Nombre','Instrumento / función','Teléfono','Pago por evento','Estado','Acciones'],rows,`<button class="btn primary" onclick="memberForm()">＋ Agregar integrante</button>`)}
-function clientsPage(){let rows=db.clients.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td><td>${esc(c.email||'—')}</td><td>${esc(c.city||'—')}</td><td>${esc(c.notes||'—')}</td><td><button class="btn small" onclick="clientForm('${c.id}')">Editar</button> <button class="btn small danger" onclick="del('clients','${c.id}')">Eliminar</button></td></tr>`).join('');return tablePage('Clientes','Contactos e historial comercial de la agrupación.',['Nombre','Teléfono','Correo','Ciudad','Notas','Acciones'],rows,`<button class="btn primary" onclick="clientForm()">＋ Nuevo cliente</button>`)}
-function quotesPage(){let rows=db.quotes.map(q=>`<tr><td>${esc(q.client)}</td><td>${esc(q.date)}</td><td>${esc(q.description)}</td><td>${money(q.amount)}</td><td>${money(q.deposit)}</td><td>${statusTag(q.status)}</td><td><button class="btn small" onclick="printQuote('${q.id}')">PDF / Imprimir</button> <button class="btn small danger" onclick="del('quotes','${q.id}')">Eliminar</button></td></tr>`).join('');return tablePage('Cotizaciones','Propuestas comerciales para clientes.',['Cliente','Creada','Servicio','Importe','Anticipo','Estado','Acciones'],rows,`<button class="btn primary" onclick="quoteForm()">＋ Nueva cotización</button>`)}
-function printQuote(id){let q=db.quotes.find(x=>x.id===id);let w=window.open('','_blank');w.document.write(`<html><head><title>Cotización</title><style>body{font:15px Arial;padding:45px;color:#222}h1{letter-spacing:3px}hr{margin:25px 0}</style></head><body><h1>${esc(db.group.name)}</h1><p>${esc(db.group.city)}</p><hr><h2>COTIZACIÓN</h2><p><b>Cliente:</b> ${esc(q.client)}<br><b>Teléfono:</b> ${esc(q.phone)}<br><b>Fecha del evento:</b> ${esc(q.date)}</p><h3>Servicio</h3><p>${esc(q.description)}<br>Duración: ${esc(q.duration)}</p><h2>Total: ${money(q.amount)}</h2><p>Anticipo solicitado: ${money(q.deposit)}<br>Saldo: ${money(q.amount-q.deposit)}</p><p>Vigencia: ${esc(q.validity)}<br>${esc(q.terms)}</p></body></html>`);w.document.close();w.print()}
-function financePage(){let earned=db.events.filter(e=>e.status==='Realizado').reduce((s,e)=>s+(+e.amount||0),0),expenses=db.expenses.reduce((s,e)=>s+(+e.amount||0),0),deposit=db.events.reduce((s,e)=>s+(+e.deposit||0),0);let rows=db.expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.concept)}</td><td>${esc(e.category)}</td><td>${esc(e.event||'—')}</td><td>${money(e.amount)}</td><td><button class="btn small danger" onclick="del('expenses','${e.id}')">Eliminar</button></td></tr>`).join('');return `<div class="page-head"><div><h1>Finanzas</h1><div class="sub">Control de ingresos, anticipos, saldos y gastos. No sustituye contabilidad fiscal.</div></div><button class="btn primary" onclick="expenseForm()">＋ Registrar gasto</button></div><div class="grid stats"><div class="card"><div class="stat-label">Ingresos de eventos realizados</div><div class="stat-value">${money(earned)}</div></div><div class="card"><div class="stat-label">Anticipos registrados</div><div class="stat-value">${money(deposit)}</div></div><div class="card"><div class="stat-label">Gastos registrados</div><div class="stat-value">${money(expenses)}</div></div><div class="card"><div class="stat-label">Resultado estimado</div><div class="stat-value">${money(earned-expenses)}</div></div></div><div class="card table-wrap"><div class="between"><h2>Registro de gastos</h2><span class="muted">${db.expenses.length} movimientos</span></div><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Evento</th><th>Importe</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="6" class="empty">No hay gastos registrados.</td></tr>`}</tbody></table></div><p class="muted">La utilidad por evento se estima como importe menos gastos asignados. Los anticipos son flujo de efectivo de eventos futuros y no deben confundirse con ingresos de eventos realizados.</p>`}
-function listPage(kind){let arr=db[kind],isSong=kind==='songs';let rows=arr.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(isSong?x.artist||'—':x.category||'—')}</td><td>${esc(isSong?x.key||'—':x.qty||1)}</td><td>${esc(isSong?x.duration||'—':x.owner||'—')}</td><td>${esc(isSong?x.category||'—':x.status||'Disponible')}</td><td><button class="btn small" onclick="simpleForm('${kind}','${x.id}')">Editar</button> <button class="btn small danger" onclick="del('${kind}','${x.id}')">Eliminar</button></td></tr>`).join('');return tablePage(isSong?'Repertorio':'Inventario de equipo',isSong?'Canciones, tonos, duración y categorías.':'Instrumentos, sonido, accesorios, responsables y estado.',['Nombre','Artista / categoría',isSong?'Tono':'Cantidad',isSong?'Duración':'Responsable',isSong?'Categoría':'Estado','Acciones'],rows,`<button class="btn primary" onclick="simpleForm('${kind}')">＋ Agregar ${isSong?'canción':'equipo'}</button>`)}
-function notifications(){let rows=db.notices.map(n=>`<div class="event"><div class="between"><span>${esc(n.text)}</span><span class="muted">${esc(n.date)}</span></div></div>`).join('');return `<div class="page-head"><div><h1>Avisos y recordatorios</h1><div class="sub">Registro interno de actividad. Las notificaciones push/WhatsApp requieren servicios externos.</div></div><button class="btn" onclick="db.notices=[];save();render()">Limpiar avisos</button></div><div class="card">${rows||'<div class="empty">No hay avisos.</div>'}</div>`}
-function settingsPage(){return `<div class="page-head"><div><h1>Configuración y respaldo</h1><div class="sub">Datos de la agrupación y portabilidad de la información.</div></div></div><div class="grid two"><div class="card"><h2>Datos generales</h2><form id="groupForm">${field('Nombre de la agrupación','name','text',db.group.name)}${field('Ciudad base','city','text',db.group.city)}${field('Tiempo de traslado entre eventos (minutos)','travelBuffer','number',db.group.travelBuffer)}<button class="btn primary">Guardar configuración</button></form></div><div class="card"><h2>Respaldo de información</h2><p class="muted">Exporta todos los registros en un archivo JSON. Guárdalo en un lugar seguro y realiza respaldos periódicos.</p><button class="btn primary" onclick="backup()">Descargar respaldo JSON</button> <label class="btn" for="restoreFile">Importar respaldo</label><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"><p class="muted" style="margin-top:15px">Al importar, los datos actuales serán reemplazados.</p><hr style="border-color:var(--line)"><button class="btn danger" onclick="clearAll()">Borrar todos los datos</button></div></div><div class="notice" style="margin-top:15px"><b>Limitación importante:</b> esta primera versión funciona en un solo navegador/dispositivo mediante almacenamiento local. No tiene cuentas multiusuario, sincronización en la nube ni permisos reales por integrante. Para uso simultáneo del grupo se debe implementar backend, autenticación y base de datos central.</div>`}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-agenda-musical-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function clearAll(){if(confirm('¿Seguro que deseas borrar TODOS los datos? Descarga un respaldo antes.')){localStorage.removeItem('agendaMusicalDB');db=structuredClone(defaultData);render()}}
-function render(){let names={dashboard:'Dashboard',calendar:'Mi agenda',events:'Presentaciones',members:'Integrantes',clients:'Clientes',quotes:'Cotizaciones',finance:'Finanzas',repertoire:'Repertorio',equipment:'Equipo',notifications:'Avisos',settings:'Configuración'};$('#topTitle').textContent=names[page];let views={dashboard,calendar,events:eventsPage,members:membersPage,clients:clientsPage,quotes:quotesPage,finance:financePage,repertoire:()=>listPage('songs'),equipment:()=>listPage('equipment'),notifications,settings:settingsPage};$('#view').innerHTML=views[page]();if(page==='settings'){$('#groupForm').onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));db.group={...db.group,...v,travelBuffer:+v.travelBuffer};save();render()};$('#restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.events||!data.members)throw Error();db=data;save();render();alert('Respaldo importado.')}catch(err){alert('El archivo no parece ser un respaldo válido.')}}}}
-$('#todayLabel').textContent=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* Fecha local real (evita salto de día en horario vespertino/nocturno de México) */
+function localDateStr(d = new Date()){
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+const today = () => localDateStr(new Date());
+const money = n => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(Number(n)||0);
+const uid = () => Math.random().toString(36).slice(2,10);
+
+const defaultData = {
+  group:{name:'Mi agrupación',city:'Delicias, Chihuahua',currency:'MXN',travelBuffer:60},
+  members:[],clients:[],events:[],quotes:[],songs:[],equipment:[],expenses:[],notices:[]
+};
+
+let db;
+try {
+  const parsed = JSON.parse(localStorage.getItem('agendaMusicalDB') || 'null');
+  db = parsed ? {...structuredClone(defaultData), ...parsed, group:{...defaultData.group, ...(parsed.group||{})}} : structuredClone(defaultData);
+} catch {
+  db = structuredClone(defaultData);
+}
+
+let page = 'dashboard';
+let calDate = new Date();
+let filters = {eventsQuery:'', eventsStatus:'', songsQuery:''};
+
+function save(){
+  localStorage.setItem('agendaMusicalDB', JSON.stringify(db));
+  updateBadges();
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function waLink(phone, text=''){
+  const digits = String(phone||'').replace(/\D/g,'');
+  if(!digits) return '';
+  const full = digits.length === 10 ? '52' + digits : digits;
+  return `https://wa.me/${full}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+}
+
+function statusTag(s){
+  const c = {
+    'Confirmado':'green',
+    'Realizado':'blue',
+    'Apartado':'gold',
+    'Solicitud':'blue',
+    'Cotización enviada':'gold',
+    'Enviada':'gold',
+    'Aceptada':'green',
+    'Cancelado':'red',
+    'Activo':'green',
+    'Inactivo':'red',
+    'Disponible':'green',
+    'En reparación':'gold',
+    'Prestado':'blue',
+    'Baja':'red'
+  }[s] || '';
+  return `<span class="tag ${c}">${esc(s || 'Pendiente')}</span>`;
+}
+
+function toggleSidebar(force){
+  const open = typeof force === 'boolean' ? force : !$('#sidebar').classList.contains('open');
+  $('#sidebar').classList.toggle('open', open);
+  $('#backdrop').classList.toggle('open', open);
+}
+
+function setPage(p){
+  page = p;
+  $$('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  toggleSidebar(false);
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+$$('.nav button').forEach(b => b.onclick = () => setPage(b.dataset.page));
+$('#menuBtn').onclick = () => toggleSidebar();
+$('#backdrop').onclick = () => toggleSidebar(false);
+$('#closeModal').onclick = closeModal;
+$('#modal').onclick = e => { if(e.target === $('#modal')) closeModal(); };
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeModal();
+    toggleSidebar(false);
+  }
+});
+$('#quickAdd').onclick = () => eventForm();
+
+function openModal(title, body){
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = body;
+  $('#modal').classList.add('open');
+}
+function closeModal(){
+  $('#modal').classList.remove('open');
+}
+
+function field(label, name, type='text', value='', opts='', extra=''){
+  const req = extra.includes('required') ? ' *' : '';
+  return `<div class="field ${extra.includes('full')?'full':''}">
+    <label>${label}${req}</label>
+    ${type === 'textarea'
+      ? `<textarea name="${name}" ${extra}>${esc(value)}</textarea>`
+      : type === 'select'
+        ? `<select name="${name}" ${extra}>${opts}</select>`
+        : `<input name="${name}" type="${type}" value="${esc(value)}" ${extra}>`}
+  </div>`;
+}
+
+function options(arr, sel){
+  return arr.map(x => `<option value="${esc(x)}" ${x === sel ? 'selected' : ''}>${esc(x)}</option>`).join('');
+}
+
+function formShell(fields, label='Guardar'){
+  return `<form id="dataForm">
+    <div class="form-grid">${fields}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)">
+      <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+      <button type="submit" class="btn primary">${label}</button>
+    </div>
+  </form>`;
+}
+
+function bindForm(fn, msg='Cambios guardados'){
+  $('#dataForm').onsubmit = e => {
+    e.preventDefault();
+    const raw = Object.fromEntries(new FormData(e.target));
+    fn(raw);
+    closeModal();
+    save();
+    render();
+    toast(msg);
+  };
+}
+
+/* Formularios */
+function eventForm(id, preset={}){
+  const x = id ? (db.events.find(a => a.id === id) || {}) : preset;
+  const memberChecks = db.members.length
+    ? db.members.map(m => `<label class="checkline"><input type="checkbox" name="members" value="${m.id}" ${(x.memberIds||[]).includes(m.id)?'checked':''}>${esc(m.name)} <span class="muted">(${esc(m.role||'Músico')})</span></label>`).join('')
+    : '<span class="muted" style="font-size:12px">Aún no hay integrantes registrados en el directorio.</span>';
+
+  openModal(id ? 'Editar presentación' : 'Nueva presentación', formShell(
+    field('Nombre del evento','title','text',x.title,'','required')+
+    field('Cliente','client','text',x.client)+
+    field('Teléfono (WhatsApp)','phone','tel',x.phone)+
+    field('Fecha','date','date',x.date || today(),'','required')+
+    field('Hora de llegada','arrival','time',x.arrival)+
+    field('Hora de inicio','start','time',x.start)+
+    field('Hora de fin','end','time',x.end)+
+    field('Tipo de evento','type','select',x.type,options(['Boda','XV años','Cumpleaños','Serenata','Empresarial','Restaurante / bar','Evento público','Otro'],x.type))+
+    field('Ciudad','city','text',x.city || db.group.city)+
+    field('Dirección / salón','address','text',x.address)+
+    field('Importe acordado (MXN)','amount','number',x.amount ?? 0,'','min="0" step="1"')+
+    field('Anticipo recibido (MXN)','deposit','number',x.deposit ?? 0,'','min="0" step="1"')+
+    field('Gastos estimados (MXN)','costs','number',x.costs ?? 0,'','min="0" step="1"')+
+    field('Estado','status','select',x.status || 'Solicitud',options(['Solicitud','Cotización enviada','Apartado','Confirmado','Realizado','Cancelado'],x.status))+
+    `<div class="field full"><label>Integrantes convocados</label><div class="check-grid">${memberChecks}</div></div>`+
+    field('Equipo / logística','logistics','textarea',x.logistics,'','full')+
+    field('Repertorio / notas','notes','textarea',x.notes,'','full'),
+    'Guardar presentación'
+  ));
+
+  bindForm(v => {
+    delete v.members;
+    const obj = {
+      ...x,
+      ...v,
+      id: x.id || uid(),
+      memberIds: $$('#dataForm [name=members]:checked').map(c => c.value),
+      amount: +v.amount || 0,
+      deposit: +v.deposit || 0,
+      costs: +v.costs || 0
+    };
+    if(x.id){
+      db.events = db.events.map(a => a.id === x.id ? obj : a);
+    } else {
+      db.events.push(obj);
+      db.notices.unshift({id:uid(), date:today(), text:`Nueva presentación: "${obj.title}" (${obj.date})`, read:false});
+    }
+  }, id ? 'Presentación actualizada' : 'Presentación registrada');
+}
+
+function memberForm(id){
+  const x = db.members.find(a => a.id === id) || {};
+  openModal(id ? 'Editar integrante' : 'Nuevo integrante', formShell(
+    field('Nombre completo','name','text',x.name,'','required')+
+    field('Instrumento / función','role','text',x.role)+
+    field('Teléfono','phone','tel',x.phone)+
+    field('Correo','email','email',x.email)+
+    field('Pago habitual por evento (MXN)','fee','number',x.fee ?? 0,'','min="0"')+
+    field('Estado','status','select',x.status || 'Activo',options(['Activo','Inactivo'],x.status))+
+    field('Notas','notes','textarea',x.notes,'','full')
+  ));
+  bindForm(v => {
+    const o = {...x, ...v, id: x.id || uid(), fee: +v.fee || 0};
+    db.members = x.id ? db.members.map(a => a.id === x.id ? o : a) : [...db.members, o];
+  }, 'Integrante guardado');
+}
+
+function clientForm(id){
+  const x = db.clients.find(a => a.id === id) || {};
+  openModal(id ? 'Editar cliente' : 'Nuevo cliente', formShell(
+    field('Nombre','name','text',x.name,'','required')+
+    field('Teléfono','phone','tel',x.phone)+
+    field('Correo','email','email',x.email)+
+    field('Ciudad','city','text',x.city || db.group.city)+
+    field('Notas / preferencias','notes','textarea',x.notes,'','full')
+  ));
+  bindForm(v => {
+    const o = {...x, ...v, id: x.id || uid()};
+    db.clients = x.id ? db.clients.map(a => a.id === x.id ? o : a) : [...db.clients, o];
+  }, 'Cliente guardado');
+}
+
+function simpleForm(kind, id){
+  const arr = db[kind];
+  const x = arr.find(a => a.id === id) || {};
+  const isSong = kind === 'songs';
+  const fields = isSong
+    ? field('Canción','name','text',x.name,'','required')+
+      field('Artista','artist','text',x.artist)+
+      field('Tono','key','text',x.key)+
+      field('Duración','duration','text',x.duration)+
+      field('Categoría','category','text',x.category)+
+      field('Notas / arreglo','notes','textarea',x.notes,'','full')
+    : field('Equipo / artículo','name','text',x.name,'','required')+
+      field('Categoría','category','text',x.category)+
+      field('Cantidad','qty','number',x.qty || 1,'','min="1"')+
+      field('Responsable','owner','text',x.owner)+
+      field('Estado','status','select',x.status || 'Disponible',options(['Disponible','En reparación','Prestado','Baja'],x.status))+
+      field('Notas','notes','textarea',x.notes,'','full');
+
+  openModal(id ? (isSong ? 'Editar canción' : 'Editar equipo') : (isSong ? 'Agregar canción' : 'Agregar equipo'), formShell(fields));
+  bindForm(v => {
+    const o = {...x, ...v, id: x.id || uid(), qty: +v.qty || 1};
+    db[kind] = x.id ? arr.map(a => a.id === x.id ? o : a) : [...arr, o];
+  }, isSong ? 'Canción guardada' : 'Equipo guardado');
+}
+
+function quoteForm(id){
+  const x = db.quotes.find(a => a.id === id) || {};
+  openModal(id ? 'Editar cotización' : 'Nueva cotización', formShell(
+    field('Cliente','client','text',x.client,'','required')+
+    field('Teléfono','phone','tel',x.phone)+
+    field('Fecha del evento','eventDate','date',x.eventDate || x.date || today())+
+    field('Duración del servicio','duration','text',x.duration || '2 horas')+
+    field('Descripción del servicio','description','textarea',x.description,'','full required')+
+    field('Importe total (MXN)','amount','number',x.amount ?? 0,'','min="0"')+
+    field('Anticipo solicitado (MXN)','deposit','number',x.deposit ?? 0,'','min="0"')+
+    field('Vigencia','validity','text',x.validity || '7 días')+
+    field('Estado','status','select',x.status || 'Enviada',options(['Enviada','Aceptada','Cancelado'],x.status))+
+    field('Condiciones','terms','textarea',x.terms,'','full')
+  ));
+  bindForm(v => {
+    const o = {
+      ...x,
+      ...v,
+      id: x.id || uid(),
+      amount: +v.amount || 0,
+      deposit: +v.deposit || 0,
+      date: x.date || today()
+    };
+    db.quotes = x.id ? db.quotes.map(a => a.id === x.id ? o : a) : [...db.quotes, o];
+  }, 'Cotización guardada');
+}
+
+function quoteToEvent(id){
+  const q = db.quotes.find(x => x.id === id);
+  if(!q) return;
+  q.status = 'Aceptada';
+  save();
+  eventForm(null, {
+    title: `Evento ${q.client}`,
+    client: q.client,
+    phone: q.phone,
+    date: q.eventDate || today(),
+    amount: q.amount,
+    deposit: q.deposit,
+    status: 'Apartado',
+    notes: `${q.description || ''} (${q.duration || ''})`.trim()
+  });
+}
+
+function expenseForm(id){
+  const x = db.expenses.find(a => a.id === id) || {};
+  openModal(id ? 'Editar gasto' : 'Registrar gasto', formShell(
+    field('Concepto','concept','text',x.concept,'','required')+
+    field('Categoría','category','select',x.category || 'Transporte',options(['Transporte','Gasolina','Alimentación','Pago integrantes','Renta de equipo','Mantenimiento','Comisiones','Hospedaje','Otro'],x.category))+
+    field('Fecha','date','date',x.date || today())+
+    field('Importe (MXN)','amount','number',x.amount ?? 0,'','min="0"')+
+    field('Evento relacionado','event','text',x.event)+
+    field('Notas','notes','textarea',x.notes,'','full')
+  ));
+  bindForm(v => {
+    const o = {...x, ...v, id: x.id || uid(), amount: +v.amount || 0};
+    db.expenses = x.id ? db.expenses.map(a => a.id === x.id ? o : a) : [...db.expenses, o];
+  }, 'Gasto guardado');
+}
+
+function del(kind, id){
+  if(confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')){
+    db[kind] = db[kind].filter(x => x.id !== id);
+    save();
+    render();
+    toast('Registro eliminado');
+  }
+}
+
+/* Vistas */
+function eventRows(items){
+  if(!items.length) return '<div class="empty">No hay próximas presentaciones agendadas.</div>';
+  return items.map(e => {
+    const balance = Math.max(0, (+e.amount||0) - (+e.deposit||0));
+    const wa = waLink(e.phone, `Hola ${e.client||''}, te saludamos de ${db.group.name} respecto a tu evento "${e.title}" el ${e.date}.`);
+    return `<div class="event-item">
+      <div class="between">
+        <div>
+          <b>${esc(e.title)}</b>
+          <div class="muted" style="font-size:12px">${esc(e.date||'Sin fecha')} · ${esc(e.start||'Hora pendiente')} · ${esc(e.city||'')}</div>
+        </div>
+        ${statusTag(e.status)}
+      </div>
+      <div class="between">
+        <div class="event-meta">
+          <span>Cliente: <b>${esc(e.client||'—')}</b></span>
+          <span>Total: ${money(e.amount)}</span>
+          <span>Resta: <b style="color:${balance>0?'var(--gold)':'var(--green)'}">${money(balance)}</b></span>
+        </div>
+        <div class="row" style="gap:6px">
+          ${wa ? `<a class="btn small whatsapp" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+          <button class="btn small" onclick="eventForm('${e.id}')">Editar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function dashboard(){
+  const t = today();
+  const upcoming = db.events.filter(e => e.date >= t && e.status !== 'Cancelado').sort((a,b) => a.date.localeCompare(b.date));
+  const income = db.events.filter(e => e.status === 'Realizado').reduce((s,e) => s + (+e.amount||0), 0);
+  const out = db.expenses.reduce((s,e) => s + (+e.amount||0), 0);
+  const pending = db.events.filter(e => ['Solicitud','Cotización enviada','Apartado','Confirmado'].includes(e.status))
+    .reduce((s,e) => s + Math.max(0, (+e.amount||0) - (+e.deposit||0)), 0);
+
+  return `
+  <div class="page-head">
+    <div>
+      <h1>Resumen general</h1>
+      <div class="sub">Panel operativo de ${esc(db.group.name)} · ${esc(db.group.city)}</div>
+    </div>
+    <button class="btn primary" onclick="eventForm()">＋ Registrar presentación</button>
+  </div>
+
+  <div class="grid stats">
+    <div class="card stat-card"><div class="stat-label">Próximas presentaciones</div><div class="stat-value">${upcoming.length}</div><div class="stat-note">Eventos activos en agenda</div></div>
+    <div class="card stat-card"><div class="stat-label">Integrantes activos</div><div class="stat-value">${db.members.filter(m => m.status !== 'Inactivo').length}</div><div class="stat-note">Músicos disponibles</div></div>
+    <div class="card stat-card"><div class="stat-label">Ingresos realizados</div><div class="stat-value">${money(income)}</div><div class="stat-note">Eventos concluidos</div></div>
+    <div class="card stat-card"><div class="stat-label">Saldos por cobrar</div><div class="stat-value" style="color:var(--gold)">${money(pending)}</div><div class="stat-note">Pendiente de liquidar</div></div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="between" style="margin-bottom:8px">
+        <h2 style="margin:0">Próximas presentaciones</h2>
+        <button class="btn small" onclick="setPage('events')">Ver todas</button>
+      </div>
+      ${eventRows(upcoming.slice(0,5))}
+    </div>
+    <div class="card">
+      <h2>Resumen operativo</h2>
+      <div class="event-item"><div class="between"><span class="muted">Gastos acumulados</span><b>${money(out)}</b></div></div>
+      <div class="event-item"><div class="between"><span class="muted">Balance neto estimado</span><b style="color:${income-out>=0?'var(--green)':'var(--red)'}">${money(income - out)}</b></div></div>
+      <div class="event-item"><div class="between"><span class="muted">Cotizaciones registradas</span><b>${db.quotes.length}</b></div></div>
+      <div class="event-item"><div class="between"><span class="muted">Clientes en cartera</span><b>${db.clients.length}</b></div></div>
+      <div class="event-item"><div class="between"><span class="muted">Canciones en repertorio</span><b>${db.songs.length}</b></div></div>
+    </div>
+  </div>`;
+}
+
+function calendar(){
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  const first = new Date(y, m, 1);
+  const start = new Date(y, m, 1 - first.getDay());
+  const days = [];
+  for(let i = 0; i < 42; i++){
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    days.push(d);
+  }
+  const t = today();
+  const label = calDate.toLocaleDateString('es-MX',{month:'long',year:'numeric'});
+
+  return `
+  <div class="page-head">
+    <div><h1>Mi agenda</h1><div class="sub">Vista mensual de presentaciones</div></div>
+    <div class="row">
+      <button class="btn" onclick="calDate=new Date();render()">Hoy</button>
+      <button class="btn primary" onclick="eventForm()">＋ Nuevo evento</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="calendar-head">
+      <button class="btn small" onclick="moveMonth(-1)">‹ Anterior</button>
+      <h2 style="margin:0;text-transform:capitalize">${label}</h2>
+      <button class="btn small" onclick="moveMonth(1)">Siguiente ›</button>
+    </div>
+    <div class="calendar">
+      ${['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'].map(d => `<div class="cal-dow">${d}</div>`).join('')}
+      ${days.map(d => {
+        const ds = localDateStr(d);
+        const ev = db.events.filter(e => e.date === ds && e.status !== 'Cancelado');
+        return `<div class="day ${d.getMonth()!==m?'muted-day':''} ${ds===t?'today':''}">
+          <div class="daynum">${d.getDate()}</div>
+          ${ev.map(e => `<button class="cal-event" onclick="eventForm('${e.id}')" title="${esc(e.title)}">${esc(e.start||'')} ${esc(e.title)}</button>`).join('')}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+function moveMonth(n){ calDate.setMonth(calDate.getMonth() + n); render(); }
+
+function tablePage(title, desc, headers, rows, button, toolbar=''){
+  return `
+  <div class="page-head">
+    <div><h1>${title}</h1><div class="sub">${desc}</div></div>
+    ${button || ''}
+  </div>
+  ${toolbar}
+  <div class="card table-wrap">
+    <table class="responsive-table">
+      <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${rows || `<tr><td colspan="${headers.length}" class="empty">No hay registros que coincidan.</td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+
+function eventsPage(){
+  const q = filters.eventsQuery.toLowerCase();
+  const st = filters.eventsStatus;
+  const list = db.events
+    .filter(e => (!st || e.status === st) && (!q || `${e.title} ${e.client} ${e.city}`.toLowerCase().includes(q)))
+    .sort((a,b) => (a.date||'').localeCompare(b.date||''));
+
+  const toolbar = `<div class="toolbar">
+    <input type="search" placeholder="Buscar por evento, cliente o ciudad..." value="${esc(filters.eventsQuery)}" oninput="filters.eventsQuery=this.value;render()">
+    <select onchange="filters.eventsStatus=this.value;render()">
+      <option value="">Todos los estados</option>
+      ${options(['Solicitud','Cotización enviada','Apartado','Confirmado','Realizado','Cancelado'], st)}
+    </select>
+  </div>`;
+
+  const rows = list.map(e => {
+    const rest = Math.max(0, (+e.amount||0) - (+e.deposit||0));
+    const wa = waLink(e.phone, `Hola ${e.client||''}, te contactamos de ${db.group.name} por el evento "${e.title}".`);
+    return `<tr>
+      <td data-label="Evento"><div><b>${esc(e.title)}</b><div class="muted" style="font-size:12px">${esc(e.type||'')}</div></div></td>
+      <td data-label="Fecha y hora"><div>${esc(e.date||'—')}<div class="muted" style="font-size:12px">${esc(e.start||'')} ${e.end ? '– '+esc(e.end) : ''}</div></div></td>
+      <td data-label="Cliente / Lugar"><div>${esc(e.client||'—')}<div class="muted" style="font-size:12px">${esc(e.city||'')}</div></div></td>
+      <td data-label="Importe / Resta"><div><b>${money(e.amount)}</b><div class="muted" style="font-size:12px">Resta: ${money(rest)}</div></div></td>
+      <td data-label="Estado">${statusTag(e.status)}</td>
+      <td data-label="Acciones"><div class="actions-cell">
+        ${wa ? `<a class="btn small whatsapp" href="${wa}" target="_blank" rel="noopener">WA</a>` : ''}
+        <button class="btn small" onclick="eventForm('${e.id}')">Editar</button>
+        <button class="btn small danger" onclick="del('events','${e.id}')">Eliminar</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  return tablePage('Presentaciones','Contrataciones, horarios, saldos e integrantes convocados.',['Evento','Fecha y hora','Cliente / Lugar','Importe / Resta','Estado','Acciones'],rows,`<button class="btn primary" onclick="eventForm()">＋ Nueva presentación</button>`,toolbar);
+}
+
+function membersPage(){
+  const rows = db.members.map(m => {
+    const wa = waLink(m.phone);
+    return `<tr>
+      <td data-label="Nombre"><b>${esc(m.name)}</b></td>
+      <td data-label="Función">${esc(m.role||'—')}</td>
+      <td data-label="Teléfono">${esc(m.phone||'—')}</td>
+      <td data-label="Pago">${money(m.fee)}</td>
+      <td data-label="Estado">${statusTag(m.status||'Activo')}</td>
+      <td data-label="Acciones"><div class="actions-cell">
+        ${wa ? `<a class="btn small whatsapp" href="${wa}" target="_blank" rel="noopener">WA</a>` : ''}
+        <button class="btn small" onclick="memberForm('${m.id}')">Editar</button>
+        <button class="btn small danger" onclick="del('members','${m.id}')">Eliminar</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  return tablePage('Integrantes','Directorio interno, funciones y tarifa por evento.',['Nombre','Función','Teléfono','Pago','Estado','Acciones'],rows,`<button class="btn primary" onclick="memberForm()">＋ Agregar integrante</button>`);
+}
+
+function clientsPage(){
+  const rows = db.clients.map(c => {
+    const wa = waLink(c.phone);
+    return `<tr>
+      <td data-label="Nombre"><b>${esc(c.name)}</b></td>
+      <td data-label="Teléfono">${esc(c.phone||'—')}</td>
+      <td data-label="Ciudad">${esc(c.city||'—')}</td>
+      <td data-label="Notas">${esc(c.notes||'—')}</td>
+      <td data-label="Acciones"><div class="actions-cell">
+        ${wa ? `<a class="btn small whatsapp" href="${wa}" target="_blank" rel="noopener">WA</a>` : ''}
+        <button class="btn small" onclick="clientForm('${c.id}')">Editar</button>
+        <button class="btn small danger" onclick="del('clients','${c.id}')">Eliminar</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  return tablePage('Clientes','Contactos e historial comercial.',['Nombre','Teléfono','Ciudad','Notas','Acciones'],rows,`<button class="btn primary" onclick="clientForm()">＋ Nuevo cliente</button>`);
+}
+
+function quotesPage(){
+  const rows = db.quotes.map(q => `<tr>
+    <td data-label="Cliente"><b>${esc(q.client)}</b><div class="muted" style="font-size:12px">${esc(q.eventDate || q.date)}</div></td>
+    <td data-label="Servicio">${esc(q.description)}</td>
+    <td data-label="Importe"><b>${money(q.amount)}</b><div class="muted" style="font-size:12px">Ant: ${money(q.deposit)}</div></td>
+    <td data-label="Estado">${statusTag(q.status)}</td>
+    <td data-label="Acciones"><div class="actions-cell">
+      <button class="btn small" onclick="quoteToEvent('${q.id}')" title="Convertir a presentación">Agendar</button>
+      <button class="btn small" onclick="printQuote('${q.id}')">PDF</button>
+      <button class="btn small" onclick="quoteForm('${q.id}')">Editar</button>
+      <button class="btn small danger" onclick="del('quotes','${q.id}')">Eliminar</button>
+    </div></td>
+  </tr>`).join('');
+  return tablePage('Cotizaciones','Propuestas comerciales y conversión rápida a agenda.',['Cliente','Servicio','Importe','Estado','Acciones'],rows,`<button class="btn primary" onclick="quoteForm()">＋ Nueva cotización</button>`);
+}
+
+function printQuote(id){
+  const q = db.quotes.find(x => x.id === id);
+  if(!q) return;
+  const w = window.open('','_blank');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Cotización - ${esc(q.client)}</title>
+  <style>body{font:15px/1.6 Arial,sans-serif;padding:42px;color:#1e2024;max-width:740px;margin:auto}h1{letter-spacing:2px;margin-bottom:2px}hr{border:0;border-top:1px solid #ddd;margin:22px 0}.box{background:#f7f7f8;padding:16px;border-radius:8px}</style>
+  </head><body><h1>${esc(db.group.name)}</h1><div style="color:#666">${esc(db.group.city)}</div><hr>
+  <h2>COTIZACIÓN DE SERVICIO MUSICAL</h2>
+  <p><b>Cliente:</b> ${esc(q.client)}<br><b>Teléfono:</b> ${esc(q.phone||'—')}<br><b>Fecha del evento:</b> ${esc(q.eventDate||q.date)}</p>
+  <div class="box"><b>Descripción del servicio:</b><p>${esc(q.description)}</p><b>Duración:</b> ${esc(q.duration||'Por definir')}</div>
+  <h2>Total: ${money(q.amount)}</h2>
+  <p><b>Anticipo solicitado:</b> ${money(q.deposit)}<br><b>Saldo restante:</b> ${money((+q.amount||0)-(+q.deposit||0))}</p>
+  <p style="font-size:13px;color:#555"><b>Vigencia:</b> ${esc(q.validity||'7 días')}<br>${esc(q.terms||'')}</p>
+  </body></html>`);
+  w.document.close();
+  w.print();
+}
+
+function financePage(){
+  const earned = db.events.filter(e => e.status === 'Realizado').reduce((s,e) => s + (+e.amount||0), 0);
+  const expenses = db.expenses.reduce((s,e) => s + (+e.amount||0), 0);
+  const deposit = db.events.filter(e => e.status !== 'Cancelado').reduce((s,e) => s + (+e.deposit||0), 0);
+
+  const rows = db.expenses.map(e => `<tr>
+    <td data-label="Fecha">${esc(e.date)}</td>
+    <td data-label="Concepto"><b>${esc(e.concept)}</b></td>
+    <td data-label="Categoría">${esc(e.category)}</td>
+    <td data-label="Evento">${esc(e.event||'—')}</td>
+    <td data-label="Importe"><b>${money(e.amount)}</b></td>
+    <td data-label="Acciones"><div class="actions-cell">
+      <button class="btn small" onclick="expenseForm('${e.id}')">Editar</button>
+      <button class="btn small danger" onclick="del('expenses','${e.id}')">Eliminar</button>
+    </div></td>
+  </tr>`).join('');
+
+  return `
+  <div class="page-head">
+    <div><h1>Finanzas</h1><div class="sub">Control operativo de ingresos, anticipos y gastos.</div></div>
+    <button class="btn primary" onclick="expenseForm()">＋ Registrar gasto</button>
+  </div>
+  <div class="grid stats">
+    <div class="card"><div class="stat-label">Ingresos realizados</div><div class="stat-value">${money(earned)}</div></div>
+    <div class="card"><div class="stat-label">Anticipos activos</div><div class="stat-value">${money(deposit)}</div></div>
+    <div class="card"><div class="stat-label">Gastos registrados</div><div class="stat-value">${money(expenses)}</div></div>
+    <div class="card"><div class="stat-label">Resultado estimado</div><div class="stat-value" style="color:${earned-expenses>=0?'var(--green)':'var(--red)'}">${money(earned - expenses)}</div></div>
+  </div>
+  <div class="card table-wrap">
+    <div class="between" style="margin-bottom:14px"><h2 style="margin:0">Registro de gastos</h2><span class="muted">${db.expenses.length} movimientos</span></div>
+    <table class="responsive-table">
+      <thead><tr><th>Fecha</th><th>Concepto</th><th>Categoría</th><th>Evento</th><th>Importe</th><th>Acciones</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="6" class="empty">No hay gastos registrados.</td></tr>`}</tbody>
+    </table>
+  </div>`;
+}
+
+function listPage(kind){
+  const isSong = kind === 'songs';
+  const q = isSong ? filters.songsQuery.toLowerCase() : '';
+  const arr = db[kind].filter(x => !q || `${x.name} ${x.artist||''} ${x.category||''}`.toLowerCase().includes(q));
+  const toolbar = isSong ? `<div class="toolbar"><input type="search" placeholder="Buscar canción, artista o categoría..." value="${esc(filters.songsQuery)}" oninput="filters.songsQuery=this.value;render()"></div>` : '';
+
+  const rows = arr.map(x => `<tr>
+    <td data-label="Nombre"><b>${esc(x.name)}</b></td>
+    <td data-label="${isSong?'Artista':'Categoría'}">${esc(isSong ? x.artist||'—' : x.category||'—')}</td>
+    <td data-label="${isSong?'Tono':'Cantidad'}">${esc(isSong ? x.key||'—' : x.qty||1)}</td>
+    <td data-label="${isSong?'Duración':'Responsable'}">${esc(isSong ? x.duration||'—' : x.owner||'—')}</td>
+    <td data-label="${isSong?'Categoría':'Estado'}">${isSong ? esc(x.category||'—') : statusTag(x.status||'Disponible')}</td>
+    <td data-label="Acciones"><div class="actions-cell">
+      <button class="btn small" onclick="simpleForm('${kind}','${x.id}')">Editar</button>
+      <button class="btn small danger" onclick="del('${kind}','${x.id}')">Eliminar</button>
+    </div></td>
+  </tr>`).join('');
+
+  return tablePage(
+    isSong ? 'Repertorio' : 'Inventario de equipo',
+    isSong ? 'Canciones, tonos, duración y categorías.' : 'Instrumentos, audio, accesorios y estado.',
+    ['Nombre', isSong?'Artista':'Categoría', isSong?'Tono':'Cantidad', isSong?'Duración':'Responsable', isSong?'Categoría':'Estado', 'Acciones'],
+    rows,
+    `<button class="btn primary" onclick="simpleForm('${kind}')">＋ Agregar ${isSong?'canción':'equipo'}</button>`,
+    toolbar
+  );
+}
+
+function notifications(){
+  db.notices.forEach(n => n.read = true);
+  save();
+  const rows = db.notices.map(n => `<div class="event-item"><div class="between"><span>${esc(n.text)}</span><span class="muted" style="font-size:12px">${esc(n.date)}</span></div></div>`).join('');
+  return `
+  <div class="page-head">
+    <div><h1>Avisos y actividad</h1><div class="sub">Historial interno de movimientos recientes.</div></div>
+    ${db.notices.length ? `<button class="btn" onclick="db.notices=[];save();render()">Limpiar avisos</button>` : ''}
+  </div>
+  <div class="card">${rows || '<div class="empty">No hay avisos registrados.</div>'}</div>`;
+}
+
+function settingsPage(){
+  return `
+  <div class="page-head"><div><h1>Configuración y respaldo</h1><div class="sub">Datos base de la agrupación y exportación JSON.</div></div></div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Datos de la agrupación</h2>
+      <form id="groupForm">
+        ${field('Nombre de la agrupación','name','text',db.group.name)}
+        ${field('Ciudad base','city','text',db.group.city)}
+        ${field('Tiempo de traslado entre eventos (min)','travelBuffer','number',db.group.travelBuffer)}
+        <button class="btn primary">Guardar configuración</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Respaldo de información</h2>
+      <p class="muted" style="font-size:13px">Descarga una copia completa en formato JSON para guardarla en tu dispositivo o nube.</p>
+      <div class="row" style="margin:14px 0">
+        <button class="btn primary" onclick="backup()">Descargar respaldo JSON</button>
+        <label class="btn" for="restoreFile">Importar respaldo</label>
+        <input id="restoreFile" type="file" accept=".json,application/json" class="hidden">
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <button class="btn danger" onclick="clearAll()">Borrar todos los datos</button>
+    </div>
+  </div>
+  <div class="notice" style="margin-top:18px">
+    <b>Nota de almacenamiento:</b> los registros se guardan de forma local en este navegador. Realiza respaldos periódicos antes de limpiar caché o cambiar de dispositivo.
+  </div>`;
+}
+
+function backup(){
+  const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `respaldo-agenda-musical-${today()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Respaldo descargado');
+}
+
+function clearAll(){
+  if(confirm('¿Seguro que deseas borrar TODOS los datos? Descarga un respaldo antes.')){
+    localStorage.removeItem('agendaMusicalDB');
+    db = structuredClone(defaultData);
+    save();
+    render();
+    toast('Datos restablecidos');
+  }
+}
+
+function updateBadges(){
+  const upcomingCount = db.events.filter(e => e.date >= today() && e.status !== 'Cancelado').length;
+  const unreadNotices = db.notices.filter(n => !n.read).length;
+  $('#badgeEvents').textContent = upcomingCount;
+  $('#badgeNotices').textContent = unreadNotices;
+  $('#badgeNotices').classList.toggle('hidden', unreadNotices === 0);
+  $('#brandGroupName').textContent = db.group.name || 'Gestión privada';
+}
+
+function render(){
+  const names = {
+    dashboard:'Dashboard',calendar:'Mi agenda',events:'Presentaciones',
+    members:'Integrantes',clients:'Clientes',quotes:'Cotizaciones',
+    finance:'Finanzas',repertoire:'Repertorio',equipment:'Equipo',
+    notifications:'Avisos',settings:'Configuración'
+  };
+  $('#topTitle').textContent = names[page];
+  const views = {
+    dashboard, calendar, events:eventsPage, members:membersPage,
+    clients:clientsPage, quotes:quotesPage, finance:financePage,
+    repertoire:() => listPage('songs'), equipment:() => listPage('equipment'),
+    notifications, settings:settingsPage
+  };
+  $('#view').innerHTML = views[page]();
+  updateBadges();
+
+  if(page === 'settings'){
+    $('#groupForm').onsubmit = e => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(e.target));
+      db.group = {...db.group, ...v, travelBuffer: +v.travelBuffer || 60};
+      save();
+      render();
+      toast('Configuración guardada');
+    };
+    $('#restoreFile').onchange = async e => {
+      const f = e.target.files[0];
+      if(!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if(!Array.isArray(data.events) || !Array.isArray(data.members)) throw Error();
+        db = {...structuredClone(defaultData), ...data};
+        save();
+        render();
+        toast('Respaldo importado correctamente');
+      } catch {
+        alert('El archivo seleccionado no es un respaldo válido.');
+      }
+    };
+  }
+}
+
+$('#todayLabel').textContent = new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
